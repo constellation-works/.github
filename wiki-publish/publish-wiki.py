@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy docs/wiki/ into a wiki repository; a dry run unless --publish is given.
+"""Copy wiki/ into a wiki repository; a dry run unless --publish is given.
 
 The wiki may hold only the history up to --adopted plus commits this script
 made. Anything else is someone's edit, and the run stops without writing.
@@ -122,7 +122,7 @@ def publish(source, remote, adopted, source_commit, push):
         if not push:
             print("Dry run: nothing was pushed.")
             return
-        message = f"Publish docs/wiki\n\nWiki-Source: {source_commit}"
+        message = f"Publish wiki/\n\nWiki-Source: {source_commit}"
         git(wiki, "commit", "--quiet", "--message", message)
         branch = git(wiki, "symbolic-ref", "--short", "HEAD").strip()
         # A plain push: an edit made since the clone rejects it.
@@ -132,7 +132,7 @@ def publish(source, remote, adopted, source_commit, push):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--source", type=Path, default=Path("docs/wiki"))
+    parser.add_argument("--source", type=Path, default=Path("wiki"))
     commands = parser.add_subparsers(dest="command", required=True)
     version = commands.add_parser("version", help="print the release the page follows")
     version.add_argument("--repository", required=True, help="owner/name")

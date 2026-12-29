@@ -1,6 +1,6 @@
 # wiki-publish
 
-Copies a repository's `docs/wiki/` to its wiki. It shows the difference and
+Copies a repository's `wiki/` to its wiki. It shows the difference and
 pushes nothing unless `publish` is `true`.
 
 ## Using it
@@ -49,7 +49,7 @@ only then.
 
 ## What the page needs
 
-`docs/wiki/` holds `Home.md` and any other pages as plain, visible files, with
+`wiki/` holds `Home.md` and any other pages as plain, visible files, with
 no folders or links. `Home.md` has a line naming a published release of the
 same repository:
 
@@ -59,12 +59,12 @@ This guide follows [Project v1.2.3](https://github.com/OWNER/REPO/releases/tag/v
 
 The run is refused when that release is a draft, a prerelease or missing. The
 line cannot show that the rest of the page is released: keep text about the next
-version out of `docs/wiki/` until that release is out.
+version out of `wiki/` until that release is out.
 
 ## What stops a run
 
 - The wiki holds a commit after `adopted` that this action did not make. Copy
-  the edit into `docs/wiki/` and move `adopted` to that commit in a reviewed
+  the edit into `wiki/` and move `adopted` to that commit in a reviewed
   change.
 - The wiki no longer contains `adopted`.
 - `publish` is `true` on a ref other than `agent-main`.

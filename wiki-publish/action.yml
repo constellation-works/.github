@@ -1,6 +1,6 @@
 name: wiki-publish
 description: >-
-  Copy the calling repository's docs/wiki/ to its wiki. A dry run unless
+  Copy the calling repository's wiki/ to its wiki. A dry run unless
   publish is "true".
 
 inputs:
